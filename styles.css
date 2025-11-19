@@ -1,0 +1,92 @@
+:root{
+  --bg: #fff0f6;
+  --surface: #fff;
+  --text: #3b0b2e;
+  --muted: #8b3b6b;
+  --accent-1: #ff79b0;
+  --accent-2: #ff4d8b;
+  --card-shadow: 0 6px 18px rgba(203,27,93,0.12);
+  --currency: " تومان";
+}
+
+[data-theme="dark"]{
+  --bg: #130012;
+  --surface: #1b0b15;
+  --text: #ffdfe9;
+  --muted: #f6cde0;
+  --accent-1: #ff6fa2;
+  --accent-2: #ff4d8b;
+  --card-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--bg),#fff);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  direction: ltr;
+}
+
+.site-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+  gap:12px;
+  position:sticky;
+  top:0;
+  background:var(--surface);
+  z-index:10;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{margin:0;font-size:20px}
+.brand .tag{margin:0;font-size:12px;color:var(--muted)}
+
+.logo{width:48px;height:48px;border-radius:8px;object-fit:cover;box-shadow:var(--card-shadow)}
+
+.controls{display:flex;align-items:center;gap:12px}
+.theme-toggle{display:flex;align-items:center;gap:8px}
+.theme-toggle input{transform:scale(1.1)}
+
+.container{display:flex;gap:18px;padding:18px;max-width:1200px;margin:18px auto}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1}
+.product-card{background:var(--surface);border-radius:12px;padding:12px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:12px}
+.product-image{width:100%;height:220px;object-fit:cover;border-radius:10px}
+.product-title{margin:0;font-size:16px}
+.product-price{margin:0;color:var(--accent-2);font-weight:700}
+
+.controls-row{display:flex;gap:8px;align-items:center}
+.controls-row input[type="number"]{width:70px;padding:6px;border-radius:6px;border:1px solid rgba(0,0,0,0.08)}
+
+.add-btn{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));border:none;color:white;padding:8px 10px;border-radius:10px;cursor:pointer}
+.add-btn:active{transform:scale(0.99)}
+
+.cart-panel{width:320px;background:var(--surface);padding:12px;border-radius:12px;box-shadow:var(--card-shadow);height:fit-content;position:sticky;top:80px}
+.cart-item{display:flex;gap:8px;align-items:center;border-bottom:1px dashed rgba(0,0,0,0.06);padding:8px 0}
+.cart-thumb{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.cart-info{flex:1}
+.primary{background:var(--accent-2);color:white;border:none;padding:10px;border-radius:10px;cursor:pointer;width:100%;margin-top:6px}
+.secondary{background:transparent;border:1px solid rgba(0,0,0,0.08);padding:8px;border-radius:10px;cursor:pointer;width:100%;margin-top:6px}
+
+.cart-btn{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:8px;cursor:pointer}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--surface);padding:10px 14px;border-radius:10px;box-shadow:var(--card-shadow);display:none}
+
+@media (max-width:900px){
+  .container{flex-direction:column;padding:12px}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .cart-panel{position:fixed;right:12px;left:12px;bottom:12px;z-index:50;display:none}
+  .cart-panel.open{display:block}
+}
+
+@media (max-width:480px){
+  .products{grid-template-columns:1fr}
+  .product-image{height:180px}
+  .brand h1{font-size:16px}
+}
